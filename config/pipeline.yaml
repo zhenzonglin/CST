@@ -1,0 +1,61 @@
+# 队列由 cohort.yaml 指定的本地清单确定，HMAT 的标签顺序须与图谱一致。
+labels: [R_M1, L_M1, R_S1, L_S1, R_SMA, L_SMA, R_preSMA, L_preSMA, R_PMd, L_PMd, R_PMv, L_PMv]
+paths:
+  inputs: data/inputs
+  anatomy: data/anatomy
+  atlas: data/atlas
+  models: data/models
+  work: work
+  results: results
+  logs: logs
+
+# 数据入口。复用个体 pyAFQ CSD、b0、脑掩膜及 HCP T1，不重新拟合扩散模型。
+# https://github.com/tractometry/pyAFQ  https://github.com/data-hcp/lifespan
+# 1. prepare 阶段的图谱、配准、分割设置见 prepare.yaml。
+# 2. track 使用 SCIL 的 HCP SAC-IRT 策略和 HCP-RBX Oracle，跟踪时在线停止。
+# https://github.com/scil-vital/tractoracle_irt
+track:
+  upstream: https://github.com/scil-vital/tractoracle_irt.git
+  commit: 22c57ecf7b5838f40a64698212f6c6c850045a9b
+  agent: last_model_state.ckpt
+  agent_sha256: 00c6d2ce401d5d7828b8795a3e62ef841766b6b4caa9118d39f75ddb2303a419
+  oracle: hcp_rbx_32pts.ckpt
+  oracle_sha256: 4ba6d1fe0164f6086d94c677bad30f5275bca270d87dbd5007ac1ee2330453ad
+  sh_order: 8
+  sh_basis: descoteaux07
+  voxel_mm: 1.25
+  step_mm: 0.75
+  angle_deg: 30
+  length_mm: [20, 200]
+  wm_threshold: 0.1
+  noise: 0.0
+  probability: 1.0
+  seeds_per_voxel: 20
+  batch_size: 8192
+  random_seed: 20261220
+  # 固定上游判据。检查起点由 5 × floor(最小长度 / 步长) 决定，路径点数须超过该值。
+  oracle_stopping: true
+  stopping_below: 0.5
+
+# 3. filter 依次检查全长、同侧脑桥前部、排除区和离线 Oracle。
+# https://github.com/dipy/dipy  https://github.com/nipy/nibabel
+# https://github.com/scil-vital/tractoracle_irt/tree/main/tractoracle_irt/filterers/oracle
+filter:
+  include: ipsilateral_pons
+  exclude: [CC_mid, CB, MCP, SCP, contralateral_pons, outside_grid]
+  oracle_filtering: true
+  keep_above: 0.5
+  oracle_batch: 1024
+# 4. report 的静态绘图与质控设置见 report.yaml。
+
+# SAC-IRT HCP 权重对应的网络结构，参数来自公开模型压缩包。
+network:
+  n_dirs: 100
+  hidden_dims: 1024-1024-1024
+  neighborhood_radius: 1
+  neighborhood_type: axes
+  flatten_state: true
+  conv_state: false
+  fodf_encoder_ckpt: null
+  interpolation: dwi_ml
+  exclude_direct_neigh: false

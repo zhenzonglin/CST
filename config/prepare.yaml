@@ -1,0 +1,48 @@
+# 解剖准备。对同一批 HCP-YA 个体使用同一份配置，文件名遵循原始图谱约定。
+prepare:
+  # 已有完整结果时仅核查，不改写掩膜。改动配准、分割或图谱后需在新目录重新准备。
+  reuse: true
+  # 1. NiBabel 将同一 AC-PC 空间的 HCP T1 重采样到 pyAFQ b0 网格。
+  # https://github.com/nipy/nibabel  https://github.com/tractometry/pyAFQ
+  resampling:
+    t1_spacing_mm: [0.7, 0.7, 0.7]
+    dwi_spacing_mm: [1.25, 1.25, 1.25]
+    order: 1
+    mask_threshold: 0.5
+  # 2. ANTsPy 将标准空间模板配准至个体 T1，离散标签只用最近邻插值。
+  # https://github.com/ANTsX/ANTsPy
+  registration:
+    transform: SyN
+    affine_iterations: [1000, 500, 250, 0]
+    iterations: [60, 35, 15, 5]
+    sampling_rate: 0.25
+    metric: mattes
+    bins: 32
+    seed: 194
+    threads: 4
+  # 3. FSL FAST 将 T1 分为三类，使用 FSL 自带标准模板和图谱。
+  # https://fsl.fmrib.ox.ac.uk/fsl/docs/structural/fast.html
+  fsl:
+    directory: ~/fsl  # 工作站改为当地 FSL 安装根目录，例如 /opt/fsl。FSL 不随项目迁移。
+    fast_args: [-t, 1, -n, 3, -I, 2, -l, 20]
+    template: standard/MNI152_T1_1mm_brain.nii.gz
+    jhu: atlases/JHU/JHU-ICBM-labels-1mm.nii.gz
+    ho: atlases/HarvardOxford/HarvardOxford-sub-maxprob-thr25-1mm.nii.gz
+    cerebellum: atlases/Cerebellum/Cerebellum-MNIfnirt-maxprob-thr50-1mm.nii.gz
+  # 4. SciPy 六邻域形态学提取灰白界面两侧体素，与 HMAT 相交。
+  # https://github.com/scipy/scipy  https://github.com/LRNLabUF/HMAT
+  interface:
+    hmat: HMAT.nii
+    gray: 2
+    white: 3
+    brainstem: 8
+    exclude_deep: [3, 4, 5, 6, 7, 9, 10, 11, 14, 15, 16, 17, 18, 19, 20, 21]
+  # 5. Boyne 左右脑桥前部通行区使用相同的配准变换。JHU 小脑中脚扣除脑干。
+  # https://doi.org/10.17605/OSF.IO/Q3GW7
+  regions:
+    pons: 'CSTpons_ROI_{side}.nii.gz'
+    pons_mni_z_mm: [-35, -32]
+    callosum: [3, 4, 5]
+    midline_half_width_mm: 5
+    mcp: [1]
+    scp: [13, 14]

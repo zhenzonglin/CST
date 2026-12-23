@@ -1,0 +1,7 @@
+# HCP-YA 由用户单独迁移，Git 只保留清单校验值，不包含被试记录。
+# 输入路径在 pipeline.yaml 的 paths.inputs 统一指定，目录结构为 被试号/七个文件。
+cohort:
+  manifest: data/planning/ya_files.tsv
+  manifest_sha256: a6357e8f5f2f6ea0d71d1a746854a62c6d4df1fa2d02dd0c6bd3ce1522a751b9
+  poll_seconds: 60
+  min_free_gb: 30

@@ -1,0 +1,8 @@
+# 项目内独立 Python 负责调度和分析，不继承其他 Conda、venv 或用户包。
+# https://github.com/python/cpython  https://github.com/pytorch/pytorch
+runtime:
+  gpu_count: 1   # 指定并行卡数。每卡一名被试，可见设备顺序由 CUDA_VISIBLE_DEVICES 决定。
+  steps: [prepare, track, filter, report]  # 各被试独立推进，report 串行写入全队列表
+  monitor_seconds: 5
+  stop_grace_seconds: 4
+  blas_threads: 2  # 每个子进程的 BLAS 线程数。ANTs 线程见 prepare.yaml。

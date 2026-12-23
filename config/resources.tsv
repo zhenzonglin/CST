@@ -1,0 +1,6 @@
+relative_path	bytes	sha256	zip_member	source_url
+data/atlas/CSTpons_ROI_L.nii.gz	29784	4dc19153c90cb8bce288de555c35e200c515db355a8d3b692f6f0e6c7e6d5a1a		https://osf.io/download/6663986865e1de51fe8943e6/
+data/atlas/CSTpons_ROI_R.nii.gz	29775	d74fbf3bf1af324e53bbd2cc7ad6833a68f2523fd66ee1c1ec4f39b030912579		https://osf.io/download/6663986d77ff4c52c4e04b72/
+data/atlas/HMAT.nii	14444592	8d55e71926cf30b13356c068d4578f417615c1e40d29fbde41f2d604f6e5bdf6		https://raw.githubusercontent.com/LRNLabUF/HMAT/929e2da601b1476a4b192c7e5b6a472d87a10f3a/HMAT.nii
+data/models/last_model_state.ckpt	131307898	00c6d2ce401d5d7828b8795a3e62ef841766b6b4caa9118d39f75ddb2303a419	last_model_state.ckpt	https://tractoracle-irt.s3.us-east-2.amazonaws.com/agents/hcp/sac_irt_rbx_hcp.zip
+data/models/hcp_rbx_32pts.ckpt	6673670	4ba6d1fe0164f6086d94c677bad30f5275bca270d87dbd5007ac1ee2330453ad		https://tractoracle-irt.s3.us-east-2.amazonaws.com/oracles/rbx_based/hcp_rbx_32pts.ckpt

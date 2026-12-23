@@ -1,0 +1,20 @@
+# 主仓库只纳入脚本、配置和文档，避免上传个体数据、权重和本地环境。
+/.venv/
+/.runtime/
+/.python/
+/.env
+/.cache/
+/.ruff_cache/
+/.pytest_cache/
+/archive/
+/data/
+/work/
+/results/
+/logs/
+__pycache__/
+*.pyc
+*.tmp
+*.part
+# 源机的可选下载工具保留在本地，工作站由用户手工提供输入。
+/scripts/download_ya.py
+/config/download_ya.conf

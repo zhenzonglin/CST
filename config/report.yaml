@@ -1,0 +1,34 @@
+# 4. 个体冠状位切片与完整三维纤维，同一被试两图共用视野和抽样。
+# https://github.com/nipy/nibabel  T1、图谱、TRK 和经过图的物理空间核对
+# https://github.com/scipy/scipy  脑干最大连通区与冠状位跨度
+# https://github.com/Kitware/VTK  平行投影、管线、光照及前后遮挡
+# https://github.com/matplotlib/matplotlib  黑底双面板和六来源图例
+# https://github.com/pandas-dev/pandas  逐人质控与队列统计
+report:
+  # 左图用 JHU 内囊后肢左右标签，右图取脑干最大连通区头脚跨度最长的冠状面。
+  plic_labels: [19, 20]
+  margin_mm: 6
+  intensity_percentiles: [0.5, 99.9]
+  background: '#000000'
+  max_gray: 0.78              # 沿用原个体 T1 灰度窗口与线性映射
+  legend_text: '#ffffff'
+  dpi: 200
+  # 每半球每来源最多抽取 100 条供展示。质控与统计使用全部保留流线。
+  max_streamlines: 100
+  random_seed: 350
+  tube_radius_mm: 0.10
+  tube_sides: 8
+  tube_alpha: 0.96
+  distant_brightness: 0.72      # 层面外只降低亮度，仍保留轨迹全长
+  depth_sigma_mm: 9.0
+  render_scale: 1.6
+  ambient: 0.62
+  diffuse: 0.48
+  specular: 0.19
+  colors:
+    M1: '#ff7889'
+    S1: '#6dcaff'
+    PMd: '#4fdda8'
+    PMv: '#cba0ff'
+    SMA: '#ffb053'
+    preSMA: '#ffeb78'
